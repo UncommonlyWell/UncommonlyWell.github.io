@@ -1605,6 +1605,19 @@
     fillQuickView(sibs[(i + dir + sibs.length) % sibs.length].id);
     qv.dispatchEvent(new Event('qv:filled'));
   }
+  // A video title card (Avellum page): pressing play swaps in the player, so nothing loads from Vimeo until then
+  document.addEventListener('click', (e) => {
+    const poster = e.target.closest('[data-video-src]');
+    if (!poster) return;
+    const f = document.createElement('iframe');
+    f.src = poster.dataset.videoSrc;
+    f.title = poster.dataset.videoTitle || 'Video';
+    f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    poster.replaceWith(f);
+    f.focus();
+  });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-product]');
     if (!b || qv.contains(b)) return;

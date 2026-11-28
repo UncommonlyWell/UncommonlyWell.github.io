@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=283">
+<link rel="stylesheet" href="assets/css/styles.css?v=284">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -233,7 +233,18 @@
 <!-- Valdura: Avellum's wording from avellumhealth.com/valdura, beside the Valdura video (Vimeo embed Chelsea provided). No prices. -->
 <section class="av-valdura section" aria-labelledby="av-valdura-title">
   <div class="wrap av-valdura__inner">
-    <div class="av-valdura__media"><div class="av-valdura__video"><iframe src="https://player.vimeo.com/video/1237584405?h=fd5ea1b8ca&amp;dnt=1" title="Welcome to Avellum (video)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share" allowfullscreen></iframe></div></div>
+    <div class="av-valdura__media"><div class="av-valdura__video">
+      <!-- A title card like Avellum's own; pressing play swaps in the Vimeo player (main.js, data-video-src) -->
+      <button class="av-vposter" type="button" data-video-src="https://player.vimeo.com/video/1237584405?h=fd5ea1b8ca&amp;dnt=1&amp;autoplay=1" data-video-title="Welcome to Avellum Health (video)" aria-label="Play: Welcome to Avellum Health, about 2 minutes">
+        <span class="av-vposter__logos" aria-hidden="true">
+          <img src="assets/img/avellum-logo.png?v=2" width="420" height="125" alt="">
+          <span class="av-vposter__rule"></span>
+          <img src="assets/img/avellum/valdura-wordmark.svg" width="1222" height="335" alt="">
+        </span>
+        <span class="av-vposter__play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z"/></svg></span>
+        <span class="av-vposter__cap" aria-hidden="true">Welcome to Avellum Health</span>
+      </button>
+    </div></div>
     <div class="av-valdura__body">
       <p class="eyebrow">Valdura · the health app</p>
       <h2 class="h2 av-valdura__title" id="av-valdura-title">Your bloodwork, <em>in plain language</em></h2>
@@ -599,6 +610,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/products.js?v=42" defer></script>
-<script src="assets/js/main.js?v=200" defer></script>
+<script src="assets/js/main.js?v=201" defer></script>
 </body>
 </html>
