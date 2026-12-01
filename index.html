@@ -38,7 +38,7 @@
     }
   })(document);
 </script>
-<link rel="stylesheet" href="assets/css/styles.css?v=284">
+<link rel="stylesheet" href="assets/css/styles.css?v=285">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -431,6 +431,20 @@
   </div>
 </section>
 
+<!-- ============ Instagram: the 4 newest posts (hidden until the feed loads; see README) ============ -->
+<section class="ig-band section" aria-labelledby="ig-band-title" data-ig-band hidden>
+  <div class="wrap ig-band__inner">
+    <div class="ig-band__head">
+      <p class="eyebrow">On Instagram</p>
+      <h2 class="h2 ig-band__title" id="ig-band-title">Everyday moments, <em>real</em> life.</h2>
+    </div>
+    <ul class="ig-strip" data-ig-feed aria-label="Latest posts on Instagram" hidden></ul>
+    <div class="ig-follow">
+      <a class="btn btn--line-dark ig-follow__btn" href="https://www.instagram.com/uncommonly.well/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#uw-ig"/></svg>Follow along on Instagram<span class="sr-only"> (opens a new tab)</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ Closing invitation ============ -->
 <section class="invite tex-dark" aria-labelledby="invite-title">
   <div class="wrap invite__inner">
@@ -808,6 +822,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/products.js?v=42" defer></script>
-<script src="assets/js/main.js?v=201" defer></script>
+<script src="assets/js/main.js?v=203" defer></script>
 </body>
 </html>

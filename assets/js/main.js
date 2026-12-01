@@ -18,6 +18,8 @@
     // Launch days (year-month-day). From that day on, "Opening…"/"launching…" wording switches to its after-launch
     // version by itself: anything marked data-until="membership" hides, anything marked data-from="membership" shows.
     launches: { health: '2026-11-02', membership: '2026-11-15' },
+    // Your Behold JSON feed URL (see README, Instagram). Until it's set, the post previews stay hidden.
+    instagramFeed: 'https://feeds.behold.so/rAGEjAETUuleLTQwImLB',
   };
 
   const html = document.documentElement;
@@ -1924,6 +1926,50 @@
   needDlg.addEventListener('click', (e) => { if (e.target === needDlg) closeNeed(); });
   // Starting the survey from a need closes the need first, so the survey isn't stacked on top.
   $('[data-open-quiz]', needDlg).addEventListener('click', () => { hideDialog(needDlg, () => { needId = null; }); }, true);
+
+  /* ---------- Instagram: the 4 newest posts, from the Behold feed ----------
+     Fetched once per visit and kept for the session. If anything fails, the strips stay hidden
+     and only the Follow buttons show. */
+  const igStrips = $$('[data-ig-feed]');
+  if (igStrips.length && CONFIG.instagramFeed) {
+    const IG_KEY = 'uw-ig:' + CONFIG.instagramFeed;
+    const loadFeed = async () => {
+      try { const c = sessionStorage.getItem(IG_KEY); if (c) return JSON.parse(c); } catch { /* storage blocked */ }
+      const r = await fetch(CONFIG.instagramFeed);
+      if (!r.ok) throw new Error('feed failed');
+      const data = await r.json();
+      try { sessionStorage.setItem(IG_KEY, JSON.stringify(data)); } catch { /* storage full or blocked */ }
+      return data;
+    };
+    loadFeed().then((data) => {
+      const posts = (Array.isArray(data) ? data : data.posts || []).filter((p) => p.permalink).slice(0, 4);
+      const items = posts.map((p) => {
+        const video = p.mediaType === 'VIDEO' || p.isReel;
+        const img = (p.sizes && p.sizes.medium && p.sizes.medium.mediaUrl) || p.thumbnailUrl || (!video && p.mediaUrl) || '';
+        if (!img) return '';
+        const d = p.timestamp ? new Date(p.timestamp) : null;
+        const when = d && !isNaN(d) ? `Instagram post from ${MONTHS[d.getMonth()]} ${d.getDate()}` : 'Instagram post';
+        let cap = (p.prunedCaption || p.caption || '').replace(/\s+/g, ' ').trim();
+        if (cap.length > 80) cap = cap.slice(0, 78).replace(/\s+\S*$/, '') + '…';
+        return `<li><a class="ig-post" href="${esc(p.permalink)}" target="_blank" rel="noopener">` +
+          `<img src="${esc(img)}" alt="" width="320" height="320" loading="lazy" decoding="async">` +
+          (video ? '<svg class="ig-post__play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>' : '') +
+          `<span class="sr-only">${esc(cap || when)} (opens Instagram)</span></a></li>`;
+      }).join('');
+      if (!items) return;
+      igStrips.forEach((ul) => {
+        ul.innerHTML = items;
+        // A post whose image won't load drops out rather than leaving a blank square.
+        const band = ul.closest('[data-ig-band]');
+        $$('img', ul).forEach((img) => img.addEventListener('error', () => {
+          img.closest('li').remove();
+          if (!ul.children.length) { ul.hidden = true; if (band) band.hidden = true; }
+        }, { once: true }));
+        ul.hidden = false;
+        if (band) band.hidden = false;
+      });
+    }).catch(() => { /* leave the strips hidden */ });
+  }
 
   /* ---------- The doorbell ----------
      A soft two-note ding-dong, made in the browser (no sound file). Browsers only allow sound after a
