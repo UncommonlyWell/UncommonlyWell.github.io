@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=285">
+<link rel="stylesheet" href="assets/css/styles.css?v=286">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -158,10 +158,6 @@
         <figure class="snap snap--3"><picture class="snap__ph"><source type="image/avif" srcset="assets/img/snap-mountains-480.avif 480w, assets/img/snap-mountains-800.avif 800w" sizes="(min-width: 900px) 18vw, 45vw"><img src="assets/img/snap-mountains-480.jpg" srcset="assets/img/snap-mountains-480.jpg 480w, assets/img/snap-mountains-800.jpg 800w" sizes="(min-width: 900px) 18vw, 45vw" width="480" height="600" alt="Chelsea and her mom smiling by a window overlooking snowy mountains at Tahoe" loading="lazy" decoding="async"></picture><figcaption>Tahoe with momma</figcaption></figure>
         <figure class="snap snap--4"><picture class="snap__ph"><source type="image/avif" srcset="assets/img/snap-shake-480.avif 480w, assets/img/snap-shake-800.avif 800w" sizes="(min-width: 900px) 18vw, 45vw"><img src="assets/img/snap-shake-480.jpg" srcset="assets/img/snap-shake-480.jpg 480w, assets/img/snap-shake-800.jpg 800w" sizes="(min-width: 900px) 18vw, 45vw" width="480" height="600" alt="Chelsea hugging a shaker bottle, eyes closed and smiling" loading="lazy" decoding="async"></picture><figcaption>breakfast of champions</figcaption></figure>
       </div>
-      <div class="ig-follow">
-        <ul class="ig-strip" data-ig-feed aria-label="Latest posts on Instagram" hidden></ul>
-        <a class="btn btn--line-dark ig-follow__btn" href="https://www.instagram.com/uncommonly.well/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#uw-ig"/></svg>Follow on Instagram for more everyday moments<span class="sr-only"> (opens a new tab)</span></a>
-      </div>
     </div>
     <div class="about-story__body">
     <p class="about-story__text">My parents taught me, mostly by living it, that mindset is everything and that proximity is powerful: the people around you shape what you think is possible. I’ve watched lives change when people get access to the right opportunities, people and products, and I always knew I’d want to be a part of that.</p>
@@ -196,6 +192,12 @@
       <button class="btn btn--line-dark" type="button" data-open-quiz>Start here</button>
     </div>
     </div>
+  </div>
+  <!-- Instagram: the 4 newest posts (filled from the feed), centered below the story -->
+  <div class="wrap ig-banner">
+    <p class="eyebrow">On Instagram</p>
+    <ul class="ig-strip" data-ig-feed aria-label="Latest posts on Instagram" hidden></ul>
+    <a class="btn btn--line-dark ig-follow__btn" href="https://www.instagram.com/uncommonly.well/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#uw-ig"/></svg>Follow on Instagram for more everyday moments<span class="sr-only"> (opens a new tab)</span></a>
   </div>
 </section>
 
