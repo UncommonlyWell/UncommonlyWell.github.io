@@ -2195,6 +2195,11 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .wb-visual__logos img + .wb-visual__rule + img { height: 1.35rem; }
 .wb-visual__rule { width: 1px; height: 1.7rem; background: rgba(233, 215, 178, .3); }
 
+/* The next two Sundays as buttons; the column stacks label, buttons and the Learn more link */
+.wb-row__actions:has(.wb-picks) { display: grid; justify-items: start; gap: .55rem; }
+.wb-picks__label { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-ink); }
+.wb-picks { display: flex; flex-wrap: wrap; gap: .5rem; }
+
 /* Homepage: one line in the membership strip and in the Avellum card */
 .member-strip__live { margin-top: .6rem; color: var(--brass-light); font-size: var(--fs-small); }
 .member-strip__live .link, .member-strip__live .link:hover { margin-left: .25rem; min-height: 0; padding-bottom: .15rem; background-position: 0 100%; }

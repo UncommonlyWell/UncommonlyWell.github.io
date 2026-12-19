@@ -263,6 +263,14 @@
     $$('[data-webinar-swap]').forEach((el) => { el.textContent = el.dataset.webinarSwap; });
     // "Save your seat" opens a message to Chelsea, already saying which Sunday
     $$('[data-webinar-seat]').forEach((b) => { b.dataset.note = `I’d like to save a seat for ${WEBINAR.title} on ${longDay} at 5 PM PT.`; });
+    // Gather and Membership: the next two Sundays as buttons, so people pick one; the message names the date
+    $$('[data-webinar-picks]').forEach((box) => {
+      box.innerHTML = webinarDates.slice(0, 2).map((d) => {
+        const f = (o) => new Intl.DateTimeFormat('en-US', o).format(d);
+        const note = `I’d like to save a seat for ${WEBINAR.title} on ${f({ weekday: 'long', month: 'long', day: 'numeric' })} at 5 PM PT.`;
+        return `<button class="btn btn--brass btn--small" type="button" data-open-message data-topic="Live webinar" data-note="${note}">${f({ weekday: 'short', month: 'short', day: 'numeric' })}</button>`;
+      }).join('');
+    });
     // The later Sundays, a line per month: "January 10 and 24"
     const months = [];
     webinarDates.slice(1).forEach((d) => {
