@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=288">
+<link rel="stylesheet" href="assets/css/styles.css?v=289">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -179,9 +179,11 @@
       <h2 class="h2 av-live__title" id="av-live-title">Join the <em>Conversation</em></h2>
       <p class="av-live__lead">Amway + Avellum, better together.</p>
       <p class="av-live__line">A special conversation with David Dussault, one of the owners of Avellum Health &amp; Valdura, and Chief Medical Advisor Dr. Calvin Wilson, on how everyday savings and personalized longevity insight fit together.</p>
-      <div class="av-live__halls">
-        <div class="av-live__hall">
-          <p class="av-live__hall-head">Hallway 1 · Your customer membership</p>
+      <!-- Both sides of the webinar as two arched doors, like the site's doorway, with a + between them -->
+      <div class="av-doors">
+        <div class="av-doorway">
+          <p class="av-doorway__kicker">Everyday savings</p>
+          <h3 class="av-doorway__name">Amway Membership</h3>
           <ul>
             <li>Member savings on everyday products</li>
             <li>Free shipping</li>
@@ -189,8 +191,10 @@
             <li>Loyalty rewards all year long</li>
           </ul>
         </div>
-        <div class="av-live__hall">
-          <p class="av-live__hall-head">Hallway 2 · Personalized longevity membership</p>
+        <span class="av-doors__plus" aria-hidden="true">+</span>
+        <div class="av-doorway">
+          <p class="av-doorway__kicker">Personalized longevity</p>
+          <h3 class="av-doorway__name">Avellum + Valdura</h3>
           <ul>
             <li>Blood testing to know your baseline</li>
             <li>An AI personalized longevity app with nutrition, workouts, supplementation and protocols</li>
