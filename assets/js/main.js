@@ -240,6 +240,42 @@
   // With nothing scheduled, the "coming up" wording (Gather hero, homepage line) gives way to its no-events version.
   $$('[data-if-events]').forEach((el) => { el.hidden = !EVENTS.length; });
   $$('[data-no-events]').forEach((el) => { el.hidden = !!EVENTS.length; });
+  // Avellum's live webinar (UW_WEBINAR in products.js): every spot shows the next Sunday, 5 PM Pacific, and hides
+  // once the last date has passed. A date stays "next" until the webinar ends (6 PM Pacific that day).
+  const WEBINAR = window.UW_WEBINAR || { dates: [] };
+  const secondSundayOfMarch = (y) => { const d = new Date(Date.UTC(y, 2, 1)); return 1 + ((7 - d.getUTCDay()) % 7) + 7; };
+  const firstSundayOfNov = (y) => { const d = new Date(Date.UTC(y, 10, 1)); return 1 + ((7 - d.getUTCDay()) % 7); };
+  const webinarEnd = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    const pdt = (m > 3 && m < 11) || (m === 3 && d >= secondSundayOfMarch(y)) || (m === 11 && d < firstSundayOfNov(y));
+    return new Date(`${iso}T18:00:00${pdt ? '-07:00' : '-08:00'}`);
+  };
+  const webinarDates = WEBINAR.dates.filter((iso) => webinarEnd(iso) > new Date()).map((iso) => eventDay({ date: iso }));
+  const nextWebinar = webinarDates[0];
+  $$('[data-webinar]').forEach((el) => { el.hidden = !nextWebinar; });
+  if (nextWebinar) {
+    const fmt = (o) => new Intl.DateTimeFormat('en-US', o).format(nextWebinar);
+    const longDay = fmt({ weekday: 'long', month: 'long', day: 'numeric' });
+    $$('[data-webinar-day]').forEach((el) => { el.textContent = longDay; });
+    $$('[data-webinar-short]').forEach((el) => { el.textContent = fmt({ weekday: 'short', month: 'short', day: 'numeric' }); });
+    $$('[data-webinar-mon]').forEach((el) => { el.textContent = fmt({ month: 'short' }); });
+    $$('[data-webinar-dom]').forEach((el) => { el.textContent = fmt({ day: 'numeric' }); });
+    $$('[data-webinar-swap]').forEach((el) => { el.textContent = el.dataset.webinarSwap; });
+    // "Save your seat" opens a message to Chelsea, already saying which Sunday
+    $$('[data-webinar-seat]').forEach((b) => { b.dataset.note = `I’d like to save a seat for ${WEBINAR.title} on ${longDay} at 5 PM PT.`; });
+    // The later Sundays, a line per month: "January 10 and 24"
+    const months = [];
+    webinarDates.slice(1).forEach((d) => {
+      const name = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(d);
+      const last = months[months.length - 1];
+      if (last && last.name === name) last.days.push(d.getDate()); else months.push({ name, days: [d.getDate()] });
+    });
+    $$('[data-webinar-more]').forEach((ul) => {
+      ul.innerHTML = months.map((mo) => `<li>${mo.name} ${mo.days.join(' and ')}</li>`).join('');
+      ul.closest('[data-webinar-more-wrap]').hidden = !months.length;
+    });
+  }
+
   const gatherFields = $('[data-gather-fields]', mform);
   const eventSel = $('#m-event');
   const shortDay = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' });
@@ -266,6 +302,7 @@
     'Host a gathering': ['Tell me about your gathering', 'Who you’d invite, a few dates that work, your place or online…'],
     'Avellum Health': ['Anything you’d like me to know', 'What you’re curious about: bloodwork, a protocol, Valdura…'],
     'Amway Membership': ['Your question', 'What you’d like to know about the membership…'],
+    'Live webinar': ['Anything you’d like me to know', 'A different Sunday that works better, or any questions first…'],
   };
   const msgBox = $('#m-msg');
   const msgLabel = $('label[for="m-msg"]', mform);
@@ -425,6 +462,7 @@
     const val = (sel) => { const el = $(sel, mform); return el && !el.disabled && !el.closest('[disabled]') ? el.value.trim() : ''; };
     const event = val('#m-event');
     if (topic === 'Gatherings' && event && !/^Tell me about future/.test(event)) return `I’ll reach out to confirm your spot at ${event}.`;
+    if (topic === 'Live webinar') return 'I’ll send you the link to save your seat.';
     if (topic === 'Wishlist a gift') return `I’ll reach out to ${val('#m-wish-name') || 'them'} about your wish list, just like you asked.`;
     if (topic === 'A custom gift') {
       const gift = val('#m-gift');

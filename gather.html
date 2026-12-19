@@ -150,6 +150,20 @@
          an empty calendar and a few ideas from UW_EVENT_IDEAS; then past gatherings from UW_PAST_EVENTS -->
     <div class="upcoming">
       <h2 class="h2 events__title">Upcoming</h2>
+      <!-- Avellum's live webinar (dates in UW_WEBINAR, products.js); "Save your seat" messages Chelsea -->
+      <article class="wb-row" data-webinar hidden>
+        <p class="wb-row__date" aria-hidden="true"><span data-webinar-mon></span><strong data-webinar-dom></strong></p>
+        <div class="wb-row__text">
+          <p class="wb-row__kicker">Online · open to everyone · twice a month</p>
+          <h3 class="wb-row__title">Join the Conversation</h3>
+          <p class="wb-row__line">A live conversation about the Amway Membership and personalized longevity, with David Dussault of Avellum Health &amp; Valdura and Chief Medical Advisor Dr. Calvin Wilson.</p>
+          <p class="wb-row__meta"><span data-webinar-day></span> · 5 PM PT · 25 minutes + live Q&amp;A</p>
+        </div>
+        <div class="wb-row__actions">
+          <button class="btn btn--brass" type="button" data-open-message data-topic="Live webinar" data-webinar-seat>Save your seat</button>
+          <a class="link" href="avellum.html#webinar">Learn more</a>
+        </div>
+      </article>
       <ol class="events" data-events data-if-events hidden aria-label="Upcoming gatherings"></ol>
       <!-- With nothing scheduled: an empty calendar page, and a way to hear first -->
       <div class="upcoming__empty" data-no-events>
@@ -159,7 +173,7 @@
           <path class="upcoming__ring" d="M38 10v16M82 10v16"/>
           <g class="upcoming__days"><circle cx="28" cy="58" r="1.6"/><circle cx="44" cy="58" r="1.6"/><circle cx="60" cy="58" r="1.6"/><circle cx="76" cy="58" r="1.6"/><circle cx="92" cy="58" r="1.6"/><circle cx="28" cy="72" r="1.6"/><circle cx="44" cy="72" r="1.6"/><circle cx="60" cy="72" r="1.6"/><circle cx="76" cy="72" r="1.6"/><circle cx="92" cy="72" r="1.6"/><circle cx="28" cy="86" r="1.6"/><circle cx="44" cy="86" r="1.6"/><circle cx="60" cy="86" r="1.6"/><circle cx="76" cy="86" r="1.6"/><circle cx="92" cy="86" r="1.6"/><circle cx="28" cy="100" r="1.6"/><circle cx="44" cy="100" r="1.6"/><circle cx="60" cy="100" r="1.6"/><circle cx="76" cy="100" r="1.6"/><circle cx="92" cy="100" r="1.6"/></g>
         </svg>
-        <p class="upcoming__note">Nothing on the calendar just yet.</p>
+        <p class="upcoming__note" data-webinar-swap="Nothing else on the calendar just yet.">Nothing on the calendar just yet.</p>
         <a class="btn btn--harbor" href="#notify">Tell me when the next one’s set</a>
       </div>
     </div>
@@ -340,6 +354,7 @@
             <option>Host a gathering</option>
             <option>Avellum Health</option>
             <option>Amway Membership</option>
+            <option>Live webinar</option>
           </select>
         </div>
       </div>
@@ -483,7 +498,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
-<script src="assets/js/products.js?v=42" defer></script>
+<script src="assets/js/products.js?v=43" defer></script>
 <script src="assets/js/main.js?v=203" defer></script>
 </body>
 </html>

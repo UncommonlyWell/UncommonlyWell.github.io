@@ -100,6 +100,15 @@
   // without one, the card shows a soft color block behind its date.
   window.UW_EVENTS = [];
 
+  // Avellum's live customer webinar, "Join the Conversation": every second and fourth Sunday at 5 PM Pacific.
+  // Each spot on the site (Avellum page, Gather, homepage, Membership) shows the next date; past dates hide themselves,
+  // and when none are left every webinar spot hides. To add more, put them in dates as 'YYYY-MM-DD'.
+  window.UW_WEBINAR = {
+    title: 'Join the Conversation',
+    dates: ['2026-12-20', '2026-12-27', '2027-01-10', '2027-01-24', '2027-02-14', '2027-02-28',
+      '2027-03-14', '2027-03-28', '2027-04-11', '2027-04-25', '2027-05-09', '2027-05-23'],
+  };
+
   // Gatherings you've hosted, newest first. On the Gather page each one is a stack of photos lying on a long wooden
   // table: the first photo (the flyer) is on top, and clicking the stack flips through the rest. photos: in order,
   // each assets/img/past-{photo}-480/800 (.jpg + .avif); alt describes it for screen readers; v: bump when a photo
