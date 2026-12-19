@@ -15,6 +15,8 @@
     forms: { mode: 'sheet', endpoint: 'https://script.google.com/macros/s/AKfycbwSoU2QTHoM9j0BiSTqLoPmwpfGmlVKhtMGUjFytgbCJjs8a2aUo9O0bAeMop9ohS7B/exec' },
     // Your Amway MyShop link. Until it's set, shop buttons read "Shop opening soon".
     shopUrl: 'https://www.amway.com/myshop/uncommonlywell',
+    // Chelsea's Cal.com booking page for the free 20-minute Zoom consult. Every [data-open-consult] opens it in a pop-up.
+    consultUrl: 'https://cal.com/uncommonlywell/consult',
     // Launch days (year-month-day). From that day on, "Opening…"/"launching…" wording switches to its after-launch
     // version by itself: anything marked data-until="membership" hides, anything marked data-from="membership" shows.
     launches: { health: '2026-11-02', membership: '2026-11-15' },
@@ -1657,6 +1659,34 @@
     fillQuickView(sibs[(i + dir + sibs.length) % sibs.length].id);
     qv.dispatchEvent(new Event('qv:filled'));
   }
+  // "Book a free call": the Cal.com booking page in a pop-up, so visitors stay on the site. The links also point
+  // straight at the booking page, so without JavaScript they still open it in a new tab.
+  let consultDlg = null;
+  function openConsult() {
+    if (menuOpen) closeMenu(false);
+    if (!consultDlg) {
+      consultDlg = document.createElement('dialog');
+      consultDlg.className = 'qv consult';
+      consultDlg.setAttribute('aria-label', 'Book a free 20-minute call');
+      consultDlg.innerHTML = `<button class="qv__close" type="button" aria-label="Close" data-consult-close>${ICON.x}</button>
+        <p class="consult__head"><strong>Book a free call</strong> <span>20 minutes on Zoom, just you and me</span></p>
+        <iframe class="consult__frame" title="Pick a time for your free call" src="${CONFIG.consultUrl}?embed=true&theme=light" allow="payment"></iframe>
+        <p class="consult__alt">Trouble seeing times? <a href="${CONFIG.consultUrl}" target="_blank" rel="noopener">Open the booking page<span class="sr-only"> (opens a new tab)</span></a></p>`;
+      document.body.appendChild(consultDlg);
+      $('[data-consult-close]', consultDlg).addEventListener('click', () => hideDialog(consultDlg));
+      consultDlg.addEventListener('cancel', (e) => { e.preventDefault(); hideDialog(consultDlg); });
+      consultDlg.addEventListener('click', (e) => { if (e.target === consultDlg) hideDialog(consultDlg); });
+    }
+    showDialog(consultDlg);
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-open-consult]');
+    if (!b) return;
+    e.preventDefault();
+    const host = b.closest('dialog');
+    if (host && host.open && host !== consultDlg) hideDialog(host, openConsult); else openConsult();
+  });
+
   // A video title card (Avellum page): pressing play swaps in the player, so nothing loads from Vimeo until then
   document.addEventListener('click', (e) => {
     const poster = e.target.closest('[data-video-src]');

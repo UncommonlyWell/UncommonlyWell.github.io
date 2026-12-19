@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=297">
+<link rel="stylesheet" href="assets/css/styles.css?v=298">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -85,7 +85,7 @@
       </ul>
     </nav>
     <div class="header-actions">
-      <button class="btn btn--small btn--brass header-cta header-cta--start" type="button" data-open-quiz>Start here</button>
+      <a class="btn btn--small btn--brass header-cta header-cta--start" href="https://cal.com/uncommonlywell/consult" target="_blank" rel="noopener" data-open-consult><span>Book a <span class="header-cta__free">free </span>call</span></a>
       <button class="btn btn--small btn--line header-cta" type="button" data-open-message>Say hi</button>
     </div>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-menu-toggle>
@@ -116,8 +116,8 @@
   </nav>
   <div class="menu__foot">
     <div class="menu__actions">
-      <button class="btn btn--brass" type="button" data-open-quiz>Start here</button>
-      <button class="btn btn--line" type="button" data-open-message>Say hi</button>
+      <a class="btn btn--brass" href="https://cal.com/uncommonlywell/consult" target="_blank" rel="noopener" data-open-consult>Book a free call</a>
+      <button class="btn btn--line" type="button" data-open-quiz>Free samples</button>
     </div>
     <p>I answer every message myself.</p>
     <a class="ig-link" href="https://www.instagram.com/uncommonly.well/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#uw-ig"/></svg>@uncommonly.well<span class="sr-only"> on Instagram (opens a new tab)</span></a>
@@ -146,8 +146,9 @@
     <!-- Two ways forward: guided (primary) or self-serve (quiet) -->
     <div class="shelves-close">
       <div class="shelves-close__path">
-        <p class="shelves-close__q">Not sure? Start here.</p>
-        <button class="btn btn--brass" type="button" data-open-quiz>Start here</button>
+        <p class="shelves-close__q">Not sure? Let’s talk it through.</p>
+        <a class="btn btn--brass" href="https://cal.com/uncommonlywell/consult" target="_blank" rel="noopener" data-open-consult>Book a free call</a>
+        <button class="link shelves-close__samples" type="button" data-open-quiz>Or get free samples</button>
       </div>
       <div class="shelves-close__path shelves-close__path--quiet">
         <p class="shelves-close__q">Ready to order?</p>
@@ -179,7 +180,8 @@
     </div>
     <nav class="footer__nav" aria-label="Footer">
       <ul>
-        <li><a href="#top" data-open-quiz>Start here</a></li>
+        <li><a href="https://cal.com/uncommonlywell/consult" target="_blank" rel="noopener" data-open-consult>Book a free call</a></li>
+        <li><a href="#top" data-open-quiz>Free samples</a></li>
         <li><a href="index.html#shelves">The Shelves</a></li>
         <li><a href="membership.html">Membership</a></li>
         <li><a href="gather.html">Gather</a></li>
@@ -419,6 +421,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/products.js?v=43" defer></script>
-<script src="assets/js/main.js?v=205" defer></script>
+<script src="assets/js/main.js?v=206" defer></script>
 </body>
 </html>
