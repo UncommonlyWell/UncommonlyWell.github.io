@@ -2141,8 +2141,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   background: var(--gold-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--brass);
 }
 @media (max-width: 599px) { .av-doors__plus { margin-block: -.4rem; } }
-.av-live__quote { margin: .25rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--brass); max-width: 36rem; }
-.av-live__quote p { font-family: var(--serif); font-style: italic; font-size: 1.1rem; line-height: 1.45; color: var(--ink); }
+.av-live__quote { margin: .25rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--brass); max-width: 42rem; }
+.av-live__quote p { font-family: var(--serif); font-style: italic; font-size: clamp(.92rem, .55rem + .55vw, 1.02rem); line-height: 1.45; color: var(--ink); }
 .av-live__quote footer { margin-top: .4rem; font-size: .8125rem; font-weight: 600; color: var(--brass-ink); }
 .av-live__note { font-size: var(--fs-small); color: var(--ink-soft); }
 
