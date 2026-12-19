@@ -1669,14 +1669,21 @@
       consultDlg.className = 'qv consult';
       consultDlg.setAttribute('aria-label', 'Book a free 20-minute call');
       consultDlg.innerHTML = `<button class="qv__close" type="button" aria-label="Close" data-consult-close>${ICON.x}</button>
-        <p class="consult__head"><strong>Book a free call</strong> <span>20 minutes on Zoom, just you and me</span></p>
-        <iframe class="consult__frame" title="Pick a time for your free call" src="${CONFIG.consultUrl}?embed=true&theme=light" allow="payment"></iframe>
+        <p class="consult__head"><strong>Book a free call</strong> <span>20 minutes on Zoom, just you and me</span> <span class="consult__shelf" data-consult-shelf hidden>Your shelf comes with your booking.</span></p>
+        <iframe class="consult__frame" title="Pick a time for your free call" allow="payment"></iframe>
         <p class="consult__alt">Trouble seeing times? <a href="${CONFIG.consultUrl}" target="_blank" rel="noopener">Open the booking page<span class="sr-only"> (opens a new tab)</span></a></p>`;
       document.body.appendChild(consultDlg);
       $('[data-consult-close]', consultDlg).addEventListener('click', () => hideDialog(consultDlg));
       consultDlg.addEventListener('cancel', (e) => { e.preventDefault(); hideDialog(consultDlg); });
       consultDlg.addEventListener('click', (e) => { if (e.target === consultDlg) hideDialog(consultDlg); });
     }
+    // Anything on Your shelf rides along in the booking's notes (Cal.com prefills "notes" from the link),
+    // so Chelsea sees the picks with the booking. The frame only reloads when the shelf has changed.
+    const picks = ys.map((id) => byId[id].name);
+    const src = `${CONFIG.consultUrl}?embed=true&theme=light${picks.length ? `&notes=${encodeURIComponent(`From my shelf on Uncommonly Well: ${picks.join('; ')}`)}` : ''}`;
+    const frame = $('.consult__frame', consultDlg);
+    if (frame.dataset.src !== src) { frame.dataset.src = src; frame.src = src; }
+    $('[data-consult-shelf]', consultDlg).hidden = !picks.length;
     showDialog(consultDlg);
   }
   document.addEventListener('click', (e) => {
@@ -1786,10 +1793,16 @@
         <button class="drawer__close" type="button" data-ys-close aria-label="Close">${ICON.x}</button>
       </div>
       <div data-ys-main>
-        <p class="ys-intro">Save up to 3 you’re curious about. Send me your shelf and I’ll reach out to talk them through &amp; we’ll chat about free samples, where it makes sense.</p>
+        <p class="ys-intro">Save up to 3 you’re curious about. Bring them to a free call, or send them to me and I’ll reach out &amp; we’ll chat about free samples, where it makes sense.</p>
         <p class="qv__status" role="status" aria-live="polite" data-ys-status></p>
         <ul class="ys-list" data-ys-list></ul>
         <p class="ys-start" data-ys-start hidden>Not sure what to pick? <button class="btn btn--small btn--brass" type="button" data-open-quiz>Start here</button></p>
+        <div class="ys-call" data-ys-call hidden>
+          <p class="ys-call__title">Bring your shelf to a free call</p>
+          <p class="ys-call__line">20 minutes on Zoom. Your picks come with your booking, so we can talk them through.</p>
+          <a class="btn btn--brass btn--block" href="${CONFIG.consultUrl}" target="_blank" rel="noopener" data-open-consult>Book a free call with my shelf</a>
+          <p class="ys-call__or"><span>Or send me your shelf</span></p>
+        </div>
         <form class="mform" data-form="shelf" novalidate data-ys-form>
           <input type="hidden" name="picks" data-ys-samples>
           <div class="field--row field--names">
@@ -1857,6 +1870,7 @@
     for (let i = ys.length; i < YS_MAX; i += 1) items.push(`<li class="ys-slot">${i === 0 ? 'Tap “Add to your shelf” on any product' : 'Room for one more'}</li>`);
     list.innerHTML = items.join('');
     ysForm.hidden = ys.length === 0;
+    $('[data-ys-call]', panel).hidden = ys.length === 0;
     $('[data-ys-start]', panel).hidden = ys.length > 0;
     $('[data-ys-samples]', panel).value = ys.map((id) => byId[id].name).join('; ');
   }

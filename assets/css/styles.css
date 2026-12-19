@@ -2234,3 +2234,10 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .consult__alt { padding: .55rem 1.4rem .7rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--ink-soft); }
 .consult__alt a { color: var(--brass-ink); text-underline-offset: .2em; }
 .consult .qv__close { top: .6rem; }
+
+/* Your shelf: the free call leads, sending the shelf stays as the second way */
+.ys-call { display: grid; gap: .55rem; margin: 1.25rem 0 .25rem; padding: 1.25rem; border-radius: 6px; background: var(--paper); border: 1px solid var(--line); }
+.ys-call__title { font-family: var(--serif); font-size: 1.3rem; font-weight: 400; font-variation-settings: "SOFT" 60; line-height: 1.2; }
+.ys-call__line { font-size: var(--fs-small); color: var(--ink-soft); line-height: 1.5; margin-bottom: .3rem; }
+.ys-call__or { display: flex; align-items: center; gap: .75rem; margin: 1.1rem -1.25rem -1.25rem; padding: .7rem 1.25rem; border-top: 1px solid var(--line); background: var(--linen); font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-ink); }
+.consult__head .consult__shelf { flex-basis: 100%; font-size: .8125rem; font-weight: 600; color: var(--brass-ink); }
