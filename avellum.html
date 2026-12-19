@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=294">
+<link rel="stylesheet" href="assets/css/styles.css?v=295">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -168,10 +168,11 @@
       <p class="wb-card__kicker wb-card__next">Next live webinar</p>
       <p class="wb-card__day" data-webinar-day></p>
       <p class="wb-card__time">5 PM PT · 25 minutes + live Q&amp;A</p>
-      <button class="btn btn--brass" type="button" data-open-message data-topic="Live webinar" data-webinar-seat>Save your seat</button>
+      <p class="wb-picks__label">Pick a Sunday to save your seat</p>
+      <div class="wb-picks" data-webinar-picks></div>
       <div class="wb-card__more" data-webinar-more-wrap>
         <p class="wb-card__more-head">More Sundays</p>
-        <ul data-webinar-more></ul>
+        <ul data-webinar-more data-webinar-more-from="2"></ul>
       </div>
     </div>
     <div class="av-live__body">
@@ -677,6 +678,6 @@
 <script src="assets/vendor/SplitText.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/js/products.js?v=43" defer></script>
-<script src="assets/js/main.js?v=204" defer></script>
+<script src="assets/js/main.js?v=205" defer></script>
 </body>
 </html>

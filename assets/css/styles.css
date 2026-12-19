@@ -2113,6 +2113,8 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .wb-card__kicker { font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #E9D7B2; }
 .wb-card__day { font-family: var(--serif); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.6rem); font-weight: 360; font-variation-settings: "SOFT" 60; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
 .wb-card__time { margin-bottom: .6rem; color: rgba(244, 237, 225, .85); font-size: var(--fs-small); }
+.wb-card .wb-picks__label { margin-top: .2rem; color: #E9D7B2; }
+.wb-card .wb-picks { margin-bottom: .2rem; }
 .wb-card__more { width: 100%; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid rgba(216, 196, 159, .28); }
 .wb-card__more-head { margin-bottom: .4rem; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E9D7B2; }
 .wb-card__more ul { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; color: var(--sage); font-size: var(--fs-small); }

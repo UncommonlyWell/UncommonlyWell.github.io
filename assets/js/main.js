@@ -271,14 +271,18 @@
         return `<button class="btn btn--brass btn--small" type="button" data-open-message data-topic="Live webinar" data-note="${note}">${f({ weekday: 'short', month: 'short', day: 'numeric' })}</button>`;
       }).join('');
     });
-    // The later Sundays, a line per month: "January 10 and 24"
-    const months = [];
-    webinarDates.slice(1).forEach((d) => {
-      const name = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(d);
-      const last = months[months.length - 1];
-      if (last && last.name === name) last.days.push(d.getDate()); else months.push({ name, days: [d.getDate()] });
-    });
+    // The later Sundays, a line per month: "January 10 and 24". A list can skip dates already shown as buttons (data-webinar-more-from).
+    const monthsFrom = (from) => {
+      const months = [];
+      webinarDates.slice(from).forEach((d) => {
+        const name = new Intl.DateTimeFormat('en-US', { month: 'long' }).format(d);
+        const last = months[months.length - 1];
+        if (last && last.name === name) last.days.push(d.getDate()); else months.push({ name, days: [d.getDate()] });
+      });
+      return months;
+    };
     $$('[data-webinar-more]').forEach((ul) => {
+      const months = monthsFrom(Number(ul.dataset.webinarMoreFrom || 1));
       ul.innerHTML = months.map((mo) => `<li>${mo.name} ${mo.days.join(' and ')}</li>`).join('');
       ul.closest('[data-webinar-more-wrap]').hidden = !months.length;
     });
