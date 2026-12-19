@@ -1677,10 +1677,10 @@
       consultDlg.addEventListener('cancel', (e) => { e.preventDefault(); hideDialog(consultDlg); });
       consultDlg.addEventListener('click', (e) => { if (e.target === consultDlg) hideDialog(consultDlg); });
     }
-    // Anything on Your shelf rides along in the booking's notes (Cal.com prefills "notes" from the link),
+    // Anything on Your shelf rides along in the booking's notes as a bulleted list (Cal.com prefills "notes" from the link),
     // so Chelsea sees the picks with the booking. The frame only reloads when the shelf has changed.
     const picks = ys.map((id) => byId[id].name);
-    const src = `${CONFIG.consultUrl}?embed=true&theme=light${picks.length ? `&notes=${encodeURIComponent(`From my shelf on Uncommonly Well: ${picks.join('; ')}`)}` : ''}`;
+    const src = `${CONFIG.consultUrl}?embed=true&theme=light${picks.length ? `&notes=${encodeURIComponent(`From my shelf on Uncommonly Well:\n${picks.map((n) => `• ${n}`).join('\n')}`)}` : ''}`;
     const frame = $('.consult__frame', consultDlg);
     if (frame.dataset.src !== src) { frame.dataset.src = src; frame.src = src; }
     $('[data-consult-shelf]', consultDlg).hidden = !picks.length;
