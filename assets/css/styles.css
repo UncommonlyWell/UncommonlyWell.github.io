@@ -2206,3 +2206,17 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .member-strip__live { margin-top: .6rem; color: var(--brass-light); font-size: var(--fs-small); }
 .member-strip__live .link, .member-strip__live .link:hover { margin-left: .25rem; min-height: 0; padding-bottom: .15rem; background-position: 0 100%; }
 .shelf-av__live a { color: var(--linen); font-size: var(--fs-small); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(233, 215, 178, .5); text-underline-offset: .3em; }
+
+/* Membership page, closing invitation: two ways to decide, side by side on the green */
+.ways { display: grid; gap: 1rem; width: 100%; max-width: 58rem; text-align: left; }
+@media (min-width: 800px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.way { display: grid; align-content: start; justify-items: start; gap: .55rem; padding: clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem); border-radius: 8px; background: rgba(244, 237, 225, .06); box-shadow: inset 0 0 0 1px var(--line-light); }
+.way__who { display: flex; align-items: center; gap: .85rem; margin-bottom: .5rem; }
+.way__who img { width: 3.75rem; height: 3.75rem; border-radius: 50%; object-fit: cover; object-position: 50% 20%; box-shadow: 0 0 0 2px #C9A86A; }
+.way__who p { font-size: var(--fs-small); font-weight: 600; line-height: 1.35; color: var(--linen); }
+.way__who span { font-weight: 400; color: var(--sage); }
+.way__kicker { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-light); }
+.way__title { font-family: var(--serif); font-size: clamp(1.4rem, 1.2rem + .7vw, 1.8rem); font-weight: 360; font-variation-settings: "SOFT" 60; line-height: 1.15; color: var(--linen); }
+.way__line { color: var(--sage); font-size: var(--fs-small); line-height: 1.55; margin-bottom: .4rem; }
+.way .wb-picks__label { color: var(--brass-light); }
+.way__more { margin-top: .3rem; color: var(--linen); font-size: var(--fs-small); text-decoration: underline; text-decoration-color: rgba(233, 215, 178, .5); text-underline-offset: .3em; }

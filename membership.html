@@ -23,7 +23,7 @@
 <script>document.documentElement.classList.replace('no-js', 'js');
   // The membership banner shows until this visitor closes it.
   try { if (localStorage.getItem('uw-promo-closed') !== 'membership-1') document.documentElement.classList.add('has-promo'); } catch (e) { document.documentElement.classList.add('has-promo'); }</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=295">
+<link rel="stylesheet" href="assets/css/styles.css?v=296">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -164,32 +164,6 @@
         </ul>
       </div>
     </div>
-    <!-- Avellum's live webinar talks through the membership (dates in UW_WEBINAR, products.js) -->
-    <article class="wb-row wb-row--visual" data-webinar hidden>
-      <!-- Dr. Wilson and the logos, from Avellum's flyer, with the date as a badge (same as Gather) -->
-      <div class="wb-visual" aria-hidden="true">
-        <p class="wb-visual__date"><span data-webinar-mon></span><strong data-webinar-dom></strong></p>
-        <img class="wb-visual__photo" src="assets/img/avellum/calvin-wilson.jpg" width="280" height="276" alt="" loading="lazy" decoding="async">
-        <p class="wb-visual__name">Featuring Dr. Calvin Wilson</p>
-        <div class="wb-visual__logos">
-          <img src="assets/img/avellum-logo.png?v=2" width="420" height="125" alt="">
-          <span class="wb-visual__rule"></span>
-          <img src="assets/img/avellum/valdura-wordmark.svg" width="1222" height="335" alt="">
-        </div>
-      </div>
-      <div class="wb-row__text">
-        <p class="wb-row__kicker">Live webinar · multiple dates available</p>
-        <h3 class="wb-row__title">Amway + Avellum: Live Webinar</h3>
-        <p class="wb-row__sub">Join the Conversation</p>
-        <p class="wb-row__line">How the Amway Membership and Avellum Health &amp; Valdura work together, explained live by David Dussault of Avellum Health &amp; Valdura and Chief Medical Advisor Dr. Calvin Wilson.</p>
-        <p class="wb-row__meta">5 PM PT · 25 minutes + live Q&amp;A</p>
-      </div>
-      <div class="wb-row__actions">
-        <p class="wb-picks__label">Pick a Sunday to save your seat</p>
-        <div class="wb-picks" data-webinar-picks></div>
-        <a class="link" href="avellum.html#webinar">More about it</a>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -197,9 +171,30 @@
 <section class="invite tex-dark" aria-labelledby="invite-title">
   <div class="wrap invite__inner">
     <h2 class="invite__title" id="invite-title">Wondering if it’s worth it for you? <em>Let’s look together.</em></h2>
-    <div class="invite__actions">
-      <button class="btn btn--brass" type="button" data-open-message data-topic="Amway Membership">Ask me about it</button>
-      <a class="btn btn--line" href="index.html#shelves">Browse the shelves</a>
+    <!-- Two ways to decide: Avellum's live webinar (dates in UW_WEBINAR, products.js) or a one-on-one with Chelsea -->
+    <div class="ways">
+      <div class="way" data-webinar hidden>
+        <div class="way__who">
+          <img src="assets/img/avellum/calvin-wilson.jpg" width="280" height="276" alt="" loading="lazy" decoding="async">
+          <p>With Dr. Calvin Wilson<br><span>Avellum Health &amp; Valdura</span></p>
+        </div>
+        <p class="way__kicker">Live webinar · multiple dates available</p>
+        <h3 class="way__title">Amway + Avellum: Live Webinar</h3>
+        <p class="way__line">Hear how the Amway Membership and Avellum work together. 5 PM PT · 25 minutes + live Q&amp;A.</p>
+        <p class="wb-picks__label">Pick a Sunday to save your seat</p>
+        <div class="wb-picks" data-webinar-picks></div>
+        <a class="way__more" href="avellum.html#webinar">More about the webinar</a>
+      </div>
+      <div class="way">
+        <div class="way__who">
+          <img src="assets/img/chelsea-face-240.jpg" width="240" height="240" alt="" loading="lazy" decoding="async">
+          <p>With me, Chelsea<br><span>One-on-one</span></p>
+        </div>
+        <p class="way__kicker">A personal consult</p>
+        <h3 class="way__title">Let’s talk it through</h3>
+        <p class="way__line">Just you and me, at a time that works for you. We’ll look at what you already use and whether the membership makes sense for you.</p>
+        <button class="btn btn--brass" type="button" data-open-message data-topic="Amway Membership" data-note="I’d like a one-on-one consult about the Amway Membership.">Set up a time with me</button>
+      </div>
     </div>
   </div>
 </section>
