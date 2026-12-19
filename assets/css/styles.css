@@ -2218,5 +2218,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 .way__kicker { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-light); }
 .way__title { font-family: var(--serif); font-size: clamp(1.4rem, 1.2rem + .7vw, 1.8rem); font-weight: 360; font-variation-settings: "SOFT" 60; line-height: 1.15; color: var(--linen); }
 .way__line { color: var(--sage); font-size: var(--fs-small); line-height: 1.55; margin-bottom: .4rem; }
+.way__meta { margin: -.2rem 0 .5rem; font-size: var(--fs-small); font-weight: 600; color: var(--linen); }
 .way .wb-picks__label { color: var(--brass-light); }
 .way__more { margin-top: .3rem; color: var(--linen); font-size: var(--fs-small); text-decoration: underline; text-decoration-color: rgba(233, 215, 178, .5); text-underline-offset: .3em; }
