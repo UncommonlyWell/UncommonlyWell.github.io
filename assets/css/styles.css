@@ -2169,6 +2169,32 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 @media (max-width: 899px) { .wb-row__actions { grid-column: 1 / -1; } }
 @media (max-width: 599px) { .wb-row__text { grid-column: 1 / -1; } .wb-row__date { width: 3.75rem; } .wb-row__date strong { font-size: 1.6rem; } }
 
+/* Gather: the webinar card leads with a navy panel (Dr. Wilson, the logos, the date as a badge) */
+.wb-row--visual { grid-template-columns: minmax(0, 1fr); padding: 0; overflow: hidden; }
+.wb-row--visual .wb-row__text { padding: 0 1.25rem; }
+.wb-row--visual .wb-row__actions { padding: 0 1.25rem 1.5rem; }
+@media (min-width: 900px) {
+  .wb-row--visual { grid-template-columns: 17rem minmax(0, 1fr) auto; align-items: stretch; gap: 0 2rem; }
+  .wb-row--visual .wb-row__text { padding: 1.75rem 0; align-self: center; }
+  .wb-row--visual .wb-row__actions { padding: 0 2rem 0 0; align-self: center; }
+}
+.wb-visual {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: .6rem; padding: 2rem 1.25rem 1.4rem; color: var(--linen);
+  background: url("../img/grain-light.svg?v=2") 0 0 / 220px, radial-gradient(110% 90% at 20% 0%, #1B3253, #11233C 65%);
+}
+.wb-visual__date {
+  position: absolute; top: .9rem; left: .9rem; display: grid; justify-items: center; width: 3.4rem; padding: .35rem 0 .4rem; border-radius: 6px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 6px 14px -8px rgba(0, 0, 0, .6);
+}
+.wb-visual__date span { font-size: .65rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass-ink); }
+.wb-visual__date strong { font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1; }
+.wb-visual__photo { width: 6.5rem; height: 6.5rem; object-fit: cover; object-position: 50% 20%; border-radius: 50%; box-shadow: 0 0 0 2px #C9A86A, 0 10px 24px -10px rgba(0, 0, 0, .6); }
+.wb-visual__name { font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #E9D7B2; }
+.wb-visual__logos { display: flex; align-items: center; gap: .8rem; margin-top: .3rem; }
+.wb-visual__logos img { width: auto; height: 1.9rem; }
+.wb-visual__logos img + .wb-visual__rule + img { height: 1.35rem; }
+.wb-visual__rule { width: 1px; height: 1.7rem; background: rgba(233, 215, 178, .3); }
+
 /* Homepage: one line in the membership strip and in the Avellum card */
 .member-strip__live { margin-top: .6rem; color: var(--brass-light); font-size: var(--fs-small); }
 .member-strip__live .link, .member-strip__live .link:hover { margin-left: .25rem; min-height: 0; padding-bottom: .15rem; background-position: 0 100%; }
